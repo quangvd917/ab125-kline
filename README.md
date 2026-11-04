@@ -12,6 +12,7 @@
 - **Trang web trên điện thoại:** kết nối WiFi `AB125`, mở `http://192.168.4.1`. Không cần cài app.
 - **Đọc mã lỗi PGM-FI** (lỗi hiện tại và lỗi đã lưu) kèm mô tả tiếng Việt. Đã kiểm chứng bằng một lỗi thật tạo ra có chủ đích (8-1). Có nút **xóa lỗi** (đã thử thành công trên xe), chỉ hoạt động khi máy không nổ. Xem [protocol.md](docs/protocol.md#mã-lỗi-dtc).
 - **Dashboard màn CYD 2.8"** nhận dữ liệu không dây qua ESP-NOW: đồng hồ RPM, tốc độ, cảnh báo nhiệt độ và điện áp.
+- **Đồng hồ tròn 2.1" GC9B72** cũng nhận dữ liệu qua ESP-NOW.
 - **Ghi log** dữ liệu thô ra file để phân tích.
 - Mạch giao tiếp **L9637D** tự làm được trên PCB 1 mặt. File KiCad có đủ schematic và PCB.
 
@@ -30,10 +31,12 @@
 firmware/
   kline-reader/      firmware đọc K-Line (ESP32-C3 SuperMini, hoặc ESP32 + mạch 2N2222 v1)
   dashboard-cyd/     firmware dashboard cho màn CYD 2.8" (ESP32-2432S028R)
+  dashboard-round/   đồng hồ cho màn tròn 2.1" GC9B72 360x360 (ESP32-WROVER-E)
   common/            dash_packet.h: định dạng gói ESP-NOW dùng chung
   flash.sh           build + nạp, chọn đúng board theo địa chỉ MAC
 hardware/
   kline-l9637d/      project KiCad: schematic, PCB, BOM, PDF
+  kline-l9637d-c3/   bản mới có C3 SuperMini trên mạch, PCB một mặt
 docs/
   protocol.md        giao thức Honda K-Line và cấu trúc bảng 0x17
   hardware.md        lắp ráp mạch L9637D, nối dây, kiểm tra trước khi cấp điện
@@ -59,6 +62,7 @@ Cần cài [PlatformIO](https://platformio.org/) (bản dòng lệnh hoặc exte
 Chi tiết từng phần:
 - [firmware/kline-reader/README.md](firmware/kline-reader/README.md)
 - [firmware/dashboard-cyd/README.md](firmware/dashboard-cyd/README.md)
+- [firmware/dashboard-round/README.md](firmware/dashboard-round/README.md)
 - [hardware/kline-l9637d/README.md](hardware/kline-l9637d/README.md)
 
 ## Giao thức

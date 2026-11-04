@@ -1,0 +1,3 @@
+(version 1)
+(rule "home-made board clearance"
+  (constraint clearance (min 0.4mm)))
