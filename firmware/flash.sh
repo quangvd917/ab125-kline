@@ -5,6 +5,7 @@
 #   ./flash.sh -e c3_supermini      K-Line reader on ESP32-C3 SuperMini + L9637D
 #   ./flash.sh -e wrover_2n2222     K-Line reader on ESP32 + 2N2222 (v1 circuit)
 #   ./flash.sh -e cyd               CYD 2.8" dashboard
+#   ./flash.sh -e round             2.1" round GC9B72 dashboard
 # Options:
 #   -m        open the serial monitor after flashing
 #   -p PORT   use this port (the MAC is still checked)
@@ -25,14 +26,15 @@ while getopts "e:p:mfbh" opt; do
     m) MONITOR=1 ;;
     f) FORCE=1 ;;
     b) BUILD_ONLY=1 ;;
-    *) sed -n '2,16p' "$0"; exit 0 ;;
+    *) sed -n '2,17p' "$0"; exit 0 ;;
   esac
 done
 
 case "$ENV" in
   c3_supermini | wrover_2n2222) PROJECT_DIR="$HERE/kline-reader" ;;
   cyd) PROJECT_DIR="$HERE/dashboard-cyd" ;;
-  *) sed -n '2,16p' "$0"; exit 1 ;;
+  round) PROJECT_DIR="$HERE/dashboard-round" ;;
+  *) sed -n '2,17p' "$0"; exit 1 ;;
 esac
 
 PIO="$(command -v pio || true)"
@@ -47,7 +49,7 @@ fi
 
 BOARDS="$HERE/boards.local"
 mac_for_env() { [[ -f "$BOARDS" ]] && awk -F= -v e="$1" '$1==e {print tolower($2)}' "$BOARDS" | tr -d ' \r'; }
-env_for_mac() { [[ -f "$BOARDS" && -n "$1" ]] && awk -F= -v m="$1" 'tolower($2)==m {print $1}' "$BOARDS" | tr -d ' \r'; }
+env_for_mac() { [[ -f "$BOARDS" && -n "$1" ]] && awk -F= -v m="$1" 'tolower($2)==m {print $1}' "$BOARDS" | tr -d ' \r' | paste -sd/ -; }
 
 EXPECTED_MAC="$(echo "${BOARD_MAC:-$(mac_for_env "$ENV")}" | tr 'A-F' 'a-f')"
 
